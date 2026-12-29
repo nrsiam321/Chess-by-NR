@@ -1,0 +1,101 @@
+:root {
+  color-scheme: dark;
+  --bg: #111a17;
+  --surface: #1a2622;
+  --line: #2e3f38;
+  --text: #eee9dc;
+  --muted: #a3b1a9;
+  --brass: #d2ac62;
+  --light-square: #d9cfb4;
+  --dark-square: #53705f;
+  --serif: Georgia, "Noto Serif", serif;
+  --sans: system-ui, Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.6 var(--sans);
+  padding-bottom: 5rem;
+}
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+.wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+
+.site-header { border-bottom: 1px solid var(--line); padding-block: 1rem 0.75rem; }
+.brand {
+  display: inline-block;
+  font: 1.4rem var(--serif);
+  text-decoration: none;
+  margin-bottom: 0.75rem;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+.nav a {
+  min-height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: var(--muted);
+}
+.nav a[aria-current="page"] {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--bg);
+  font-weight: 600;
+}
+@media (min-width: 40rem) {
+  .nav { grid-template-columns: repeat(6, 1fr); }
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.error-toggle {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 20;
+  font-size: 0.85rem;
+}
+.error-toggle.has-errors { background: #9d3428; border-color: #e0776a; }
+.error-panel {
+  position: fixed;
+  inset: auto 0.75rem 4.25rem 0.75rem;
+  z-index: 20;
+  background: #0b110f;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+.error-panel pre {
+  max-height: 40vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.8rem;
+  margin-bottom: 0.75rem;
+  user-select: text;
+}
+.error-panel button { margin-right: 0.5rem; }
