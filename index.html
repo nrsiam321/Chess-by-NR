@@ -3,13 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a17">
+  <meta name="description" content="Chess by NR: a chess web app in development.">
   <title>Chess by NR</title>
+  <script src="./js/utils/errors.js"></script>
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/screens.css">
+  <script type="module" src="./js/app.js"></script>
 </head>
 <body>
-  <h1>Chess by NR</h1>
-  <p id="status">JavaScript is not running.</p>
-  <script>
-    document.getElementById("status").textContent = "Setup works.";
-  </script>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#play">♜ Chess by NR</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#play">Play</a>
+        <a href="#learn">Learn</a>
+        <a href="#puzzles">Puzzles</a>
+        <a href="#tournaments">Tournaments</a>
+        <a href="#community">Community</a>
+        <a href="#profile">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="screen" id="play">
+      <div class="hero">
+        <div>
+          <h1>Your next move starts here.</h1>
+          <p>Chess by NR is being built one step at a time. Play is coming first.</p>
+          <ul class="modes">
+            <li>Two players, one phone <small>Phase 1</small></li>
+            <li>Play the computer <small>Phase 2</small></li>
+            <li>Play a friend online <small>Phase 4</small></li>
+          </ul>
+        </div>
+        <div class="board" id="hero-board" role="img" aria-label="Chessboard showing where a knight on d4 can move"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="learn">
+      <h2>Learn</h2>
+      <p>Lessons on rules, openings and endgames are planned for later.</p>
+    </section>
+    <section class="screen" id="puzzles">
+      <h2>Puzzles</h2>
+      <p>Tactics puzzles are planned for later.</p>
+    </section>
+    <section class="screen" id="tournaments">
+      <h2>Tournaments</h2>
+      <p>Round robin and knockout events arrive in Phase 7.</p>
+    </section>
+    <section class="screen" id="community">
+      <h2>Community</h2>
+      <p>Watching live games arrives in Phase 6.</p>
+    </section>
+    <section class="screen" id="profile">
+      <h2>Profile</h2>
+      <p>Sign-in and your profile arrive in Phase 3.</p>
+    </section>
+  </main>
 </body>
 </html>
